@@ -1,0 +1,65 @@
+/* Apex Ridge Grand Prix page shell: dark backdrop, centred canvas
+   that scales to the window while keeping its 16:9 shape. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b0f16;
+  color: #a9b6c6;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #2c5c2a;
+  border: 1px solid #2a3342;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+#hint {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Screenshot staging: canvas fills the viewport edge to edge. */
+body.shot #wrap {
+  padding: 0;
+  gap: 0;
+  min-height: 100vh;
+}
+
+body.shot #game {
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.shot #hint {
+  display: none;
+}
+
+#errors {
+  display: none;
+}
